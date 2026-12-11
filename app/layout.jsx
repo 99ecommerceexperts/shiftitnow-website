@@ -1,6 +1,7 @@
 import '../styles/styles.css';
 import '../styles/mobile.css';
 import Script from 'next/script';
+import ChristmasPopup from '@/components/chrome/ChristmasPopup';
 import ClientEffects from '@/components/effects/ClientEffects';
 import ScrollProgress from '@/components/effects/ScrollProgress';
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from '@/lib/site';
@@ -36,6 +37,11 @@ export default function RootLayout({ children }) {
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap"
           rel="stylesheet"
         />
+        {/* Christmas popup fonts (see components/chrome/ChristmasPopup.jsx) */}
+        <link
+          href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Plus+Jakarta+Sans:wght@600;800&display=swap"
+          rel="stylesheet"
+        />
       </head>
       <body>
         {trackers && (
@@ -51,6 +57,7 @@ export default function RootLayout({ children }) {
         <ScrollProgress />
         {children}
         <ClientEffects />
+        <ChristmasPopup />
 
         {trackers && (
           <>

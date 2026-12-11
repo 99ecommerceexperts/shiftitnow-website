@@ -3196,6 +3196,19 @@ p  { margin: 0; }
   background: var(--white);
   box-shadow: 0 18px 40px rgba(10, 31, 46, 0.08);
 }
+.blog-section-image img,
+.blog-inline-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.blog-section-image figcaption,
+.blog-inline-figure figcaption {
+  padding: 12px 16px 14px;
+  color: var(--gray-700);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
 .blog-gallery-card {
   margin: 0;
 }
@@ -3203,6 +3216,17 @@ p  { margin: 0; }
   color: var(--gray-800);
   font-size: 1rem;
   line-height: 1.85;
+  text-align: start;
+}
+.blog-content .blog-highlight-box {
+  margin-block: 20px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: rgba(42, 126, 146, .06);
+}
+.blog-content .blog-highlight-box > p:first-of-type {
+  margin-block: 6px 0;
 }
 .blog-content.reveal {
   opacity: 1;

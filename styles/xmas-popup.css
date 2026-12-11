@@ -1,0 +1,375 @@
+/* ============================================================
+   Christmas popup — "Snowplough clears manual work" (SN18)
+   Pixel values come from the original 560 x 640 banner design.
+   Everything is prefixed `xp-` so it never collides with the site CSS.
+   ============================================================ */
+
+.xp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(7, 24, 42, 0.62);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  animation: xp-fade 0.25s ease-out;
+}
+
+/* Sized to the scaled card so the layout box matches what is painted. */
+.xp-pop {
+  position: relative;
+  flex-shrink: 0;
+  animation: xp-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.xp-pop:focus { outline: none; }
+
+.xp-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 560px;
+  height: 640px;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 14px;
+  border-radius: 24px;
+  background: repeating-linear-gradient(135deg, #0f4a5c 0 18px, #ffffff 18px 36px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+  color: #0e2233;
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: center;
+  transform-origin: 0 0;
+}
+
+.xp-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #dceeff;
+}
+
+/* ---------- Scene ---------- */
+.xp-scene {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  height: 262px;
+  overflow: hidden;
+  background: #dceeff;
+}
+
+.xp-snow {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 0 1px #9cc3ea);
+  background-image:
+    radial-gradient(circle, #fff 1.7px, transparent 2.2px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.75) 1.1px, transparent 1.6px);
+  background-size: 48px 48px, 29px 29px;
+  background-position: 0 0, 13px 9px;
+  animation: xp-fall 12s linear infinite;
+}
+
+.xp-card img {
+  display: block;
+  max-width: none;
+}
+
+.xp-tree {
+  position: absolute;
+}
+.xp-tree--a { left: 60px; top: 50px; width: 70px; height: 92px; }
+.xp-tree--b { left: 250px; top: 40px; width: 80px; height: 105px; }
+
+.xp-tag {
+  position: absolute;
+  right: 18px;
+  top: 58px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #0f4a5c;
+  color: #e8b923;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.xp-road {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 42px;
+  background: #5a6b78;
+}
+.xp-road-dashes {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, #ffffff 0 24px, transparent 24px 48px);
+}
+
+.xp-pile {
+  position: absolute;
+  bottom: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 46px;
+  border-radius: 48px 48px 6px 6px;
+  background: #ffffff;
+  box-shadow: inset 0 -6px 0 #dce6ef;
+  color: #5a6b78;
+  font-size: 10px;
+  font-weight: 800;
+  animation: xp-pile 6s linear infinite;
+}
+.xp-pile--1 { left: 190px; }
+.xp-pile--2 { left: 300px; }
+.xp-pile--3 { left: 410px; }
+
+.xp-plow {
+  position: absolute;
+  left: 0;
+  bottom: 40px;
+  width: 200px;
+  height: 90px;
+  animation: xp-plow 6s linear infinite;
+}
+.xp-plow-blade {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 26px;
+  height: 64px;
+  border-radius: 6px 14px 4px 4px;
+  background: #e8b923;
+  transform: skewX(-8deg);
+}
+.xp-plow-body {
+  position: absolute;
+  right: 30px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 110px;
+  height: 46px;
+  border-radius: 8px;
+  background: #0f4a5c;
+  color: #3fb6c8;
+  font-size: 10px;
+  font-weight: 800;
+}
+.xp-plow-cab {
+  position: absolute;
+  right: 80px;
+  bottom: 54px;
+  width: 54px;
+  height: 34px;
+  border-radius: 8px 8px 0 0;
+  background: #0f4a5c;
+}
+.xp-plow-window {
+  position: absolute;
+  left: 8px;
+  top: 6px;
+  width: 38px;
+  height: 18px;
+  border-radius: 3px;
+  background: #cfe6fa;
+}
+.xp-plow-hat {
+  position: absolute;
+  right: 86px;
+  bottom: 82px;
+  width: 40px;
+  height: 34px;
+  transform: rotate(-12deg);
+}
+.xp-wheel {
+  position: absolute;
+  bottom: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #bdbdbd 0 4px, #1b1b1b 4px);
+  animation: xp-spin 0.5s linear infinite;
+}
+.xp-wheel--front { right: 40px; }
+.xp-wheel--rear { right: 110px; }
+
+/* ---------- Copy ---------- */
+.xp-content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 28px 16px;
+}
+
+.xp-kicker {
+  margin: 0;
+  color: #c8102e;
+  font-family: 'Mountains of Christmas', 'Plus Jakarta Sans', serif;
+  font-size: 31px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: normal;
+}
+
+.xp-title {
+  margin: 0;
+  color: #0e2233;
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+
+.xp-timer {
+  display: flex;
+  gap: 10px;
+}
+.xp-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 14px;
+  background: #0f4a5c;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+.xp-num {
+  color: #ffffff;
+  font-size: 31px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.xp-label {
+  margin-top: 4px;
+  color: #b9d3da;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.xp-card .xp-cta {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  gap: 10px;
+  box-sizing: border-box;
+  height: 52px;
+  border-radius: 40px;
+  background: #0f4a5c;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.xp-card .xp-cta:hover { color: #ffffff; }
+.xp-card .xp-cta:focus-visible {
+  outline: 3px solid #e8b923;
+  outline-offset: 3px;
+}
+.xp-cta svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.xp-note {
+  margin: 0;
+  color: #4e4d50;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.xp-card .xp-close {
+  position: absolute;
+  z-index: 8;
+  right: 12px;
+  top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(14, 34, 51, 0.1);
+  color: #0e2233;
+  cursor: pointer;
+}
+.xp-card .xp-close:hover { background: rgba(14, 34, 51, 0.18); }
+.xp-card .xp-close:focus-visible {
+  outline: 3px solid #0f4a5c;
+  outline-offset: 2px;
+}
+.xp-close svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- Animations ---------- */
+@keyframes xp-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes xp-pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes xp-fall {
+  to { background-position: 0 480px, 13px 290px; }
+}
+@keyframes xp-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes xp-plow {
+  0% { transform: translateX(-200px); }
+  85%, 100% { transform: translateX(560px); }
+}
+@keyframes xp-pile {
+  0%, 30% { transform: none; opacity: 1; }
+  75% { transform: translateX(240px) scale(0.8); opacity: 0; }
+  90% { transform: none; opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-overlay,
+  .xp-pop,
+  .xp-card * {
+    animation: none !important;
+  }
+}
