@@ -9,7 +9,6 @@ import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from '@/lib/site';
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
-  icons: { icon: [{ url: '/assets/logo.webp', type: 'image/webp' }] },
   openGraph: { siteName: SITE_NAME, locale: 'en_US', images: [DEFAULT_OG_IMAGE] },
   twitter: { card: 'summary_large_image' },
 };

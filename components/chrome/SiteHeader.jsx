@@ -56,7 +56,7 @@ export default function SiteHeader() {
     <header className={`site-header${scrolled ? ' scrolled' : ''}`} id="siteHeader">
       <div className="container nav-inner">
         <Link href="/" className="brand" aria-label="ShiftItNow home">
-          <img src="/assets/logo.webp" alt="" className="brand-mark" />
+          <img src="/assets/logo-christmas.webp" alt="" className="brand-mark" />
           <span className="brand-name">
             Shift<span className="brand-accent">It</span>Now
           </span>

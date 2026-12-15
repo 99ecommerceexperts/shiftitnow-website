@@ -51,7 +51,7 @@ export default function SiteFooter() {
         <div className="footer-grid">
           <div className="footer-brand">
             <Link href="/" className="brand">
-              <img src="/assets/logo.webp" alt="" className="brand-mark" />
+              <img src="/assets/logo-christmas.webp" alt="" className="brand-mark" />
               <span className="brand-name">
                 Shift<span className="brand-accent">It</span>Now
               </span>
