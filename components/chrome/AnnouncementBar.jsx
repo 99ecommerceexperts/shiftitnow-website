@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const COUPON_CODE = 'BFCM30';
+const COUPON_CODE = 'Christmas30';
 
 export default function AnnouncementBar() {
   const [state, setState] = useState('open'); // open -> closing -> closed
