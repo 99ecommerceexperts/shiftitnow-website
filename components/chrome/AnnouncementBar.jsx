@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const COUPON_CODE = 'Christmas30';
+const COUPON_CODE = 'EVM30';
 
 export default function AnnouncementBar() {
   const [state, setState] = useState('open'); // open -> closing -> closed
@@ -59,7 +59,7 @@ export default function AnnouncementBar() {
           <div className="announce-track">
             {Array.from({ length: 12 }, (_, index) => (
               <span className="announce-message" key={index} aria-hidden={index > 0}>
-                Christmas Special: Save Big with <strong>30% OFF!</strong>
+                New Year Special: Save Big with <strong>30% OFF!</strong>
               </span>
             ))}
           </div>

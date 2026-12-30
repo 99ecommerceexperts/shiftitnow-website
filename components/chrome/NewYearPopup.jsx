@@ -11,8 +11,8 @@ import '../../styles/newyear-popup.css';
 //   Never more than 2 times per browser session (kept in sessionStorage, so reloads and
 //   page-to-page navigation don't restart the count).
 const APP_URL = 'https://apps.shopify.com/shift-it-now';
-// 12 midnight (IST) at the end of 31 December.
-const OFFER_ENDS_AT = new Date('2027-01-01T00:00:00+05:30').getTime();
+// 12 midnight (IST) at the end of 31 January.
+const OFFER_ENDS_AT = new Date('2027-02-01T00:00:00+05:30').getTime();
 const FIRST_DELAY_MS = 6000;
 const SECOND_DELAY_MS = 20000;
 const MAX_SHOWS = 2;
