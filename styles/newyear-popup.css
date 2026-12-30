@@ -1,0 +1,218 @@
+/* ============================================================
+   New Year popup. Pixel values come from the 560 x 600 banner design.
+   Everything is prefixed `xp-` so it never collides with the site CSS.
+   ============================================================ */
+
+.xp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(3, 9, 24, 0.62);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  animation: xp-fade 0.25s ease-out;
+}
+
+/* Sized to the scaled card so the layout box matches what is painted. */
+.xp-pop {
+  position: relative;
+  flex-shrink: 0;
+  animation: xp-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.xp-pop:focus { outline: none; }
+
+.xp-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 560px;
+  height: 600px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #06142e;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  color: #ffffff;
+  font-family: 'Outfit', Arial, sans-serif;
+  letter-spacing: normal;
+  text-align: center;
+  transform-origin: 0 0;
+}
+
+.xp-fireworks {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 560px;
+  height: 600px;
+  max-width: none;
+  pointer-events: none;
+}
+.xp-burst {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xp-burst 2.4s ease-in-out infinite;
+}
+.xp-burst--2 { animation-delay: 0.6s; }
+.xp-burst--3 { animation-delay: 1.2s; }
+
+.xp-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 74px;
+}
+
+.xp-card .xp-kicker,
+.xp-card .xp-title,
+.xp-card .xp-offer,
+.xp-card .xp-note,
+.xp-card .xp-ends {
+  margin: 0;
+  font-family: inherit;
+  letter-spacing: normal;
+}
+.xp-card .xp-kicker {
+  color: #ffc84a;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 22px;
+}
+.xp-card .xp-title {
+  margin-top: 14px;
+  color: #ffffff;
+  font-size: 50px;
+  font-weight: 800;
+  line-height: 56px;
+  white-space: nowrap;
+}
+.xp-card .xp-offer {
+  margin-top: 16px;
+  color: #dbe4f5;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+.xp-card .xp-offer strong {
+  color: #ffc84a;
+  font-weight: 700;
+}
+.xp-card .xp-note {
+  margin-top: 8px;
+  color: #a3b1cc;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 19px;
+}
+.xp-card .xp-ends {
+  margin-top: 24px;
+  color: #a3b1cc;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.xp-timer {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.xp-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 10px;
+  background: #1c2a4d;
+}
+.xp-num {
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.xp-label {
+  color: #a3b1cc;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 13px;
+}
+
+.xp-card .xp-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 360px;
+  height: 56px;
+  margin-top: 30px;
+  box-sizing: border-box;
+  border-radius: 28px;
+  background: #ffc84a;
+  color: #06142e;
+  font-size: 19px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.xp-card .xp-cta:hover {
+  background: #ffd36b;
+  color: #06142e;
+}
+.xp-card .xp-cta:focus-visible,
+.xp-card .xp-close:focus-visible {
+  outline: 3px solid #4da3ff;
+  outline-offset: 3px;
+}
+
+.xp-card .xp-close {
+  position: absolute;
+  z-index: 2;
+  right: 16px;
+  top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #1c2a4d;
+  color: #ffffff;
+  cursor: pointer;
+}
+.xp-card .xp-close:hover { background: #2a3b66; }
+.xp-close svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- Animations ---------- */
+@keyframes xp-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes xp-pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes xp-burst {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.8); opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-overlay,
+  .xp-pop,
+  .xp-card * {
+    animation: none !important;
+  }
+}

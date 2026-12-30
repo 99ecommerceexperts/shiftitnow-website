@@ -1,9 +1,9 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import '../../styles/xmas-popup.css';
+import '../../styles/newyear-popup.css';
 
-// Christmas offer popup (SN18 · "Snowplough clears manual work").
+// New Year offer popup ("New Year, Move to Shopify").
 //
 // When it shows:
 //   1st time — 6 seconds after the site is opened.
@@ -11,15 +11,16 @@ import '../../styles/xmas-popup.css';
 //   Never more than 2 times per browser session (kept in sessionStorage, so reloads and
 //   page-to-page navigation don't restart the count).
 const APP_URL = 'https://apps.shopify.com/shift-it-now';
-const OFFER_ENDS_AT = new Date('2026-12-31T23:59:59+05:30').getTime();
+// 12 midnight (IST) at the end of 31 December.
+const OFFER_ENDS_AT = new Date('2027-01-01T00:00:00+05:30').getTime();
 const FIRST_DELAY_MS = 6000;
 const SECOND_DELAY_MS = 20000;
 const MAX_SHOWS = 2;
-const STORAGE_KEY = 'sin-xmas-popup';
+const STORAGE_KEY = 'sin-newyear-popup';
 
-// The design is a fixed 560 x 640 card; it is scaled down to fit small screens.
+// The design is a fixed 560 x 600 card; it is scaled down to fit small screens.
 const CARD_WIDTH = 560;
-const CARD_HEIGHT = 640;
+const CARD_HEIGHT = 600;
 const SCREEN_GAP = 24;
 
 const readSaved = () => {
@@ -58,7 +59,7 @@ function splitTime(ms) {
   };
 }
 
-export default function ChristmasPopup() {
+export default function NewYearPopup() {
   const [open, setOpen] = useState(false);
   const [scale, setScale] = useState(1);
   const [timeLeft, setTimeLeft] = useState(0);
@@ -71,6 +72,7 @@ export default function ChristmasPopup() {
   const previousFocus = useRef(null);
 
   const show = useCallback(() => {
+    if (Date.now() >= OFFER_ENDS_AT) return; // offer ended while waiting
     saved.current = { shown: saved.current.shown + 1, closedAt: 0 };
     writeSaved(saved.current);
     previousFocus.current = document.activeElement;
@@ -121,7 +123,11 @@ export default function ChristmasPopup() {
   useEffect(() => {
     if (!open) return undefined;
 
-    const tick = setInterval(() => setTimeLeft(OFFER_ENDS_AT - Date.now()), 1000);
+    const tick = setInterval(() => {
+      const left = OFFER_ENDS_AT - Date.now();
+      setTimeLeft(left);
+      if (left <= 0) close(); // offer over
+    }, 1000);
     const onResize = () => setScale(fitScale());
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
@@ -173,99 +179,101 @@ export default function ChristmasPopup() {
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
-        aria-label="Christmas offer: 30% off every plan"
+        aria-label="New Year offer: 30% off every plan"
         style={{ width: CARD_WIDTH * scale, height: CARD_HEIGHT * scale }}
       >
         <div className="xp-card" style={{ transform: `scale(${scale})` }}>
-          <div className="xp-panel">
-            {/* First in DOM order so Tab starts on it; it is absolutely positioned top-right. */}
-            <button
-              ref={closeButton}
-              type="button"
-              className="xp-close"
-              aria-label="Close"
-              onClick={close}
+          {/* First in DOM order so Tab starts on it; it is absolutely positioned top-right. */}
+          <button
+            ref={closeButton}
+            type="button"
+            className="xp-close"
+            aria-label="Close"
+            onClick={close}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="4"
+              aria-hidden="true"
             >
-              <svg
-                viewBox="0 0 24 24"
-                width="16"
-                height="16"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                aria-hidden="true"
-              >
-                <path d="M6 6l12 12M18 6 6 18" />
-              </svg>
-            </button>
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
 
-            <div className="xp-scene" aria-hidden="true">
-              <div className="xp-snow" />
-              <img className="xp-tree xp-tree--a" src="/assets/xmas/ornament.svg" alt="" />
-              <img className="xp-tree xp-tree--b" src="/assets/xmas/ornament.svg" alt="" />
-              <div className="xp-tag">→ YOUR SHOPIFY STORE</div>
-              <div className="xp-road" />
-              <div className="xp-road-dashes" />
-              <div className="xp-pile xp-pile--1">COPY-PASTE</div>
-              <div className="xp-pile xp-pile--2">CSV CHAOS</div>
-              <div className="xp-pile xp-pile--3">MANUAL EDITS</div>
-              <div className="xp-plow">
-                <div className="xp-plow-blade" />
-                <div className="xp-plow-body">SHIFT IT NOW</div>
-                <div className="xp-plow-cab">
-                  <div className="xp-plow-window" />
+          <svg
+            className="xp-fireworks"
+            viewBox="0 0 560 600"
+            fill="none"
+            strokeWidth="3"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <path
+              className="xp-burst"
+              stroke="#ffc84a"
+              d="M96 56v24M96 132v24M46 106h24M122 106h24M61 71l17 17M114 124l17 17M131 71l-17 17M78 124l-17 17"
+            />
+            <path
+              className="xp-burst xp-burst--2"
+              stroke="#4da3ff"
+              d="M466 96v21M466 159v21M424 138h21M487 138h21M436 108l15 15M481 153l15 15M496 108l-15 15M451 153l-15 15"
+            />
+            <path
+              className="xp-burst xp-burst--3"
+              stroke="#ff6b81"
+              d="M416 40v12M416 70v12M395 61h12M425 61h12"
+            />
+            <g fill="#ffffff">
+              <circle cx="180" cy="44" r="2" />
+              <circle cx="52" cy="220" r="2" />
+              <circle cx="520" cy="240" r="2" />
+            </g>
+          </svg>
+
+          <div className="xp-content">
+            <p className="xp-kicker">Happy New Year 2027</p>
+            <h2 className="xp-title">
+              New Year,
+              <br />
+              Move to Shopify
+            </h2>
+            <p className="xp-offer">
+              Get <strong>30% off every plan</strong> on the
+              <br />
+              ShiftItNow Shopify migration app.
+            </p>
+            <p className="xp-note">
+              Move from Wix, WooCommerce, Magento and more.
+              <br />
+              Products, customers, orders, pages and posts.
+            </p>
+            <p className="xp-ends">Offer ends in</p>
+            <div className="xp-timer" role="timer" aria-label="Offer ends in">
+              {[
+                [days, 'DAYS'],
+                [hours, 'HOURS'],
+                [mins, 'MINS'],
+                [secs, 'SECS'],
+              ].map(([value, label]) => (
+                <div className="xp-unit" key={label}>
+                  <span className="xp-num">{value}</span>
+                  <span className="xp-label">{label}</span>
                 </div>
-                <img className="xp-plow-hat" src="/assets/xmas/santa-hat.svg" alt="" />
-                <div className="xp-wheel xp-wheel--front" />
-                <div className="xp-wheel xp-wheel--rear" />
-              </div>
+              ))}
             </div>
-
-            <div className="xp-content">
-              <p className="xp-kicker">Plough through the manual work!</p>
-              <h2 className="xp-title">
-                No copy-paste, no CSV chaos. Shift It Now moves it all, 30% off every plan until
-              </h2>
-              <div className="xp-timer" role="timer" aria-label="Offer ends in">
-                {[
-                  [days, 'DAYS'],
-                  [hours, 'HOURS'],
-                  [mins, 'MINS'],
-                  [secs, 'SECS'],
-                ].map(([value, label]) => (
-                  <div className="xp-unit" key={label}>
-                    <span className="xp-num">{value}</span>
-                    <span className="xp-label">{label}</span>
-                  </div>
-                ))}
-              </div>
-              <a
-                ref={ctaLink}
-                className="xp-cta"
-                href={APP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Clear the Way: 30% Off
-                <svg
-                  viewBox="0 0 24 24"
-                  width="18"
-                  height="18"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </a>
-              <p className="xp-note">
-                Shopify App Store · Products, customers, orders, pages &amp; posts
-              </p>
-            </div>
+            <a
+              ref={ctaLink}
+              className="xp-cta"
+              href={APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Claim My 30% Off
+            </a>
           </div>
         </div>
       </div>
