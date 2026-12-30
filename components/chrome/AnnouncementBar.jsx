@@ -1,10 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 
 const COUPON_CODE = 'EVM30';
 
 export default function AnnouncementBar() {
+  const pathname = usePathname();
   const [state, setState] = useState('open'); // open -> closing -> closed
   const [copied, setCopied] = useState(false);
   const timer = useRef(null);
@@ -16,6 +18,12 @@ export default function AnnouncementBar() {
     },
     [],
   );
+
+  // SiteShell can remain mounted during client-side navigation, so restore a
+  // dismissed bar whenever the visitor moves to another page.
+  useEffect(() => {
+    setState('open');
+  }, [pathname]);
 
   if (state === 'closed') return null;
 
